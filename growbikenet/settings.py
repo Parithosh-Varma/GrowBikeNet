@@ -57,14 +57,17 @@ viz = {
     "bike_to_grow":{
         "color": "#999999",
         "line_width": 0.75,
+        "capstyle": "round",
     },
     "bike_grown":{
         "color": "#096a51",
         "line_width": 3,
+        "capstyle": "round",
     },
     "bike_existing":{
         "color": "#9999cc",
         "line_width": 2,
+        "capstyle": "round",
     },
     "seed_point":{
         "color": "#000000",

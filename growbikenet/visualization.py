@@ -53,18 +53,18 @@ def generate_plots(edges_ordered, nodes, ordering, with_existing_bike_network):
         ax = fig.add_axes([0, 0, 1, 1])
 
         # Plot to grow network as base line
-        edges_ordered.plot(ax=ax, color=settings.viz['bike_to_grow']['color'], lw=settings.viz['bike_to_grow']['line_width'], zorder=0)
+        edges_ordered.plot(ax=ax, color=settings.viz['bike_to_grow']['color'], lw=settings.viz['bike_to_grow']['line_width'], capstyle=settings.viz['bike_to_grow'].get('capstyle', 'round'), zorder=0)
 
         if with_existing_bike_network:
             # Plot existing bike network
             edges_ordered.iloc[[0]].plot(
-                ax=ax, color=settings.viz['bike_existing']['color'], lw=settings.viz['bike_existing']['line_width'], zorder=1
+                ax=ax, color=settings.viz['bike_existing']['color'], lw=settings.viz['bike_existing']['line_width'], capstyle=settings.viz['bike_existing'].get('capstyle', 'round'), zorder=1
             )
 
         # Plot all edges up to current framenum
         if framenum >= 1:
             edges_ordered.iloc[int(with_existing_bike_network):framenum+int(with_existing_bike_network)].plot(
-                ax=ax, color=settings.viz['bike_grown']['color'], lw=settings.viz['bike_grown']['line_width'], zorder=1
+                ax=ax, color=settings.viz['bike_grown']['color'], lw=settings.viz['bike_grown']['line_width'], capstyle=settings.viz['bike_grown'].get('capstyle', 'round'), zorder=1
             )
 
         nodes.plot(ax=ax, color=settings.viz['seed_point']['color'], markersize=settings.viz['seed_point']['markersize'], edgecolor=settings.viz['seed_point']['edgecolor'], zorder=2)
